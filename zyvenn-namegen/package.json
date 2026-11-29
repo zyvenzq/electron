@@ -1,7 +1,7 @@
 {
   "name": "zyvenn-namegen",
-  "version": "1.0.0",
-  "description": "Gerador local de nomes aleatórios de quatro caracteres.",
+  "version": "1.1.0",
+  "description": "Gerador local de combinações de usernames de quatro letras com status simulados.",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -14,17 +14,8 @@
   "build": {
     "appId": "com.zyvenn.namegen",
     "productName": "ZYVENN NAMEGEN",
-    "directories": {
-      "output": "dist"
-    },
-    "files": [
-      "main.js",
-      "preload.js",
-      "index.html",
-      "package.json"
-    ],
-    "win": {
-      "target": "nsis"
-    }
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "index.html", "package.json"],
+    "win": { "target": "nsis" }
   }
 }
