@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+  <title>ZYVENN NAMEGEN</title>
+  <style>
+    :root { color-scheme: dark; --bg:#090a0f; --panel:#11131c; --line:#252938; --muted:#858ba0; --text:#f2f4fb; --accent:#9b6cff; --accent2:#43d9c5; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 80% 0%, #20163a 0, transparent 38%),var(--bg); color:var(--text); font:14px/1.5 Inter,Segoe UI,Arial,sans-serif; }
+    .shell { max-width:900px; margin:0 auto; padding:34px 28px 28px; }
+    header { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:2px; }
+    .mark { width:38px; height:38px; display:grid; place-items:center; border:1px solid #6445a0; border-radius:12px; color:#c4a8ff; background:#1b1430; font-weight:900; }
+    .tag { color:var(--accent2); font-size:11px; letter-spacing:1.5px; border:1px solid #24554f; padding:5px 9px; border-radius:99px; }
+    h1 { font-size:clamp(26px,4vw,38px); line-height:1.12; margin:0 0 8px; letter-spacing:-1px; }
+    .sub { color:var(--muted); margin:0; }
+    .panel { margin-top:26px; padding:22px; background:linear-gradient(145deg,#141722,#0f1119); border:1px solid var(--line); border-radius:18px; box-shadow:0 18px 60px #0005; }
+    .controls { display:grid; grid-template-columns:1fr 1fr auto; gap:14px; align-items:end; }
+    label { display:block; color:#b7bbca; font-size:12px; margin-bottom:8px; }
+    input,select { width:100%; background:#090b12; color:var(--text); border:1px solid #303548; border-radius:10px; padding:12px; outline:none; font:inherit; }
+    input:focus,select:focus { border-color:var(--accent); }
+    button { border:0; border-radius:10px; padding:12px 17px; color:white; background:linear-gradient(110deg,#8052db,#a16cff); font-weight:700; cursor:pointer; font:inherit; transition:transform .15s,filter .15s; }
+    button:hover { filter:brightness(1.12); transform:translateY(-1px); }
+    button.secondary { background:#202433; border:1px solid #343a4e; color:#e5e7f1; }
+    .hint { color:var(--muted); font-size:12px; margin:13px 0 0; }
+    .results-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:25px 0 13px; }
+    .results-head h2 { margin:0; font-size:15px; }
+    .actions { display:flex; gap:8px; }
+    .actions button { padding:8px 12px; font-size:12px; }
+    .count { color:var(--muted); font-size:12px; }
+    .list { display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:9px; max-height:310px; overflow:auto; padding:1px 3px 3px 1px; }
+    .name { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:11px 12px; border:1px solid #282d3e; background:#0b0e16; border-radius:10px; font:700 16px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:1px; }
+    .name button { padding:4px 7px; font-size:11px; background:#202536; color:#b9a0ff; }
+    .empty { grid-column:1/-1; color:var(--muted); text-align:center; padding:36px 10px; border:1px dashed #303548; border-radius:12px; }
+    footer { margin-top:20px; color:#71778b; font-size:11px; text-align:center; }
+    @media(max-width:650px) { .shell{padding:22px 16px}.controls{grid-template-columns:1fr 1fr}.controls .generate{grid-column:1/-1}.results-head{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions button{flex:1} }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><div class="mark">Z</div><span>ZYVENN <span style="color:#a984ff">NAMEGEN</span></span></div>
+      <span class="tag">LOCAL GENERATOR</span>
+    </header>
+    <h1>Seu próximo nome começa aqui.</h1>
+    <p class="sub">Gere combinações aleatórias de quatro caracteres em segundos.</p>
+
+    <section class="panel">
+      <div class="controls">
+        <div>
+          <label for="amount">QUANTIDADE POR LOTE</label>
+          <input id="amount" type="number" min="1" max="500" value="30">
+        </div>
+        <div>
+          <label for="charset">CARACTERES</label>
+          <select id="charset">
+            <option value="all">Letras + números (a-z, 0-9)</option>
+            <option value="letters">Somente letras (a-z)</option>
+            <option value="numbers">Somente números (0-9)</option>
+          </select>
+        </div>
+        <button class="generate" id="generate">Gerar nomes ↗</button>
+      </div>
+      <p class="hint">Os nomes são gerados apenas neste aplicativo. Nenhuma consulta ou ação é feita no Discord.</p>
+    </section>
+
+    <div class="results-head">
+      <div><h2>RESULTADOS <span class="count" id="count">0 nomes</span></h2></div>
+      <div class="actions">
+        <button class="secondary" id="copyAll">Copiar todos</button>
+        <button class="secondary" id="clear">Limpar lista</button>
+      </div>
+    </div>
+    <section class="list" id="list" aria-live="polite">
+      <div class="empty">Seus nomes aparecerão aqui.</div>
+    </section>
+    <footer>ZYVENN NAMEGEN · Geração local · 4 caracteres</footer>
+  </main>
+  <script>
+    const list = document.getElementById('list');
+    const count = document.getElementById('count');
+    const used = new Set();
+    const names = [];
+    const alphabets = {
+      all: 'abcdefghijklmnopqrstuvwxyz0123456789',
+      letters: 'abcdefghijklmnopqrstuvwxyz',
+      numbers: '0123456789'
+    };
+
+    function randomName(chars) {
+      const values = new Uint32Array(4);
+      crypto.getRandomValues(values);
+      return Array.from(values, n => chars[n % chars.length]).join('');
+    }
+
+    function render() {
+      count.textContent = names.length + (names.length === 1 ? ' nome' : ' nomes');
+      if (!names.length) {
+        list.innerHTML = '<div class="empty">Seus nomes aparecerão aqui.</div>';
+        return;
+      }
+      list.replaceChildren();
+      names.forEach(name => {
+        const item = document.createElement('div');
+        item.className = 'name';
+        const label = document.createElement('span');
+        label.textContent = name;
+        const copy = document.createElement('button');
+        copy.textContent = 'Copiar';
+        copy.addEventListener('click', async () => {
+          await window.namegen.copyText(name);
+          copy.textContent = 'OK!';
+          setTimeout(() => copy.textContent = 'Copiar', 900);
+        });
+        item.append(label, copy);
+        list.append(item);
+      });
+    }
+
+    document.getElementById('generate').addEventListener('click', () => {
+      const amountInput = document.getElementById('amount');
+      const amount = Math.max(1, Math.min(500, Number.parseInt(amountInput.value, 10) || 1));
+      amountInput.value = amount;
+      const chars = alphabets[document.getElementById('charset').value];
+      let attempts = 0;
+      let added = 0;
+      while (added < amount && attempts < amount * 30) {
+        attempts++;
+        const name = randomName(chars);
+        if (!used.has(name)) {
+          used.add(name);
+          names.unshift(name);
+          added++;
+        }
+      }
+      render();
+    });
+
+    document.getElementById('copyAll').addEventListener('click', async () => {
+      if (!names.length) return;
+      await window.namegen.copyText(names.join('\n'));
+      const button = document.getElementById('copyAll');
+      button.textContent = 'Copiado!';
+      setTimeout(() => button.textContent = 'Copiar todos', 1000);
+    });
+
+    document.getElementById('clear').addEventListener('click', () => {
+      names.length = 0;
+      used.clear();
+      render();
+    });
+  </script>
+</body>
+</html>
