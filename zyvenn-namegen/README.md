@@ -1,28 +1,27 @@
 # ZYVENN NAMEGEN
 
-Aplicativo desktop em Electron para gerar nomes aleatórios de quatro caracteres.
+Aplicativo desktop Electron para gerar as 456.976 combinações de quatro letras (`aaaa` até `zzzz`).
 
 ## Recursos
-- Letras minúsculas, números ou ambos.
-- Geração em lotes de 1 a 500 nomes.
-- Evita repetições durante a sessão atual.
-- Copia um nome ou todos os resultados.
-- Não acessa o Discord nem verifica disponibilidade de nomes.
+- Geração em lotes ou geração de todas as combinações.
+- Exportação de JSON com os campos `username` e `availability`.
+- Exportação TXT.
+- Exibição dos 250 resultados mais recentes para manter a interface leve.
+- Dados de disponibilidade simulados de forma determinística.
 
-## Executar em desenvolvimento
+## Importante: simulação
+O aplicativo **não consulta o Discord**. Os valores `available` e `unavailable` são fictícios e não indicam disponibilidade real. Não utiliza token de usuário, self-bot ou endpoints não oficiais.
 
-Requer Node.js e npm.
-
+## Executar
+Requer Node.js e npm:
 ```bash
 cd zyvenn-namegen
 npm install
 npm start
 ```
 
-## Gerar instalador para Windows
-
+## Instalador Windows
 ```bash
 npm run build:win
 ```
-
 O instalador será criado na pasta `dist`.
